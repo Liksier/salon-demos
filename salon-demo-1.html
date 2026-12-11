@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пудра — салон красоты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --blush:#fdf3f4;
+    --powder:#f7e4e8;
+    --powder-2:#f1d3da;
+    --rose:#c98593;
+    --rose-deep:#a0566a;
+    --rose-dark:#86455a;
+    --graphite:#2e292b;
+    --muted:#6e6266;
+    --line:#efd9de;
+    --shadow:0 10px 30px -12px rgba(160,86,106,.28);
+    --shadow-lg:0 24px 50px -20px rgba(160,86,106,.35);
+    --radius:20px;
+    --radius-sm:12px;
+    --btn-h:48px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:var(--sans);color:var(--graphite);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+  p{margin:0}
+  .container{width:min(1140px,100% - 40px);margin-inline:auto}
+  .section{padding:96px 0}
+  .section--tint{background:linear-gradient(180deg,var(--blush),var(--white))}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);font-weight:600;margin-bottom:12px}
+  .section-head{text-align:center;max-width:620px;margin:0 auto 48px}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem)}
+  .section-head p{color:var(--muted);margin-top:12px}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    --bg:transparent;--fg:var(--graphite);--bd:transparent;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:var(--btn-h);padding:0 26px;border-radius:999px;
+    font:600 .95rem/1 var(--sans);letter-spacing:.01em;
+    background:var(--bg);color:var(--fg);border:1.5px solid var(--bd);
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn:focus-visible{outline:3px solid var(--powder-2);outline-offset:3px}
+  .btn--primary{--bg:var(--rose-deep);--fg:#fff;--bd:var(--rose-deep);box-shadow:var(--shadow)}
+  .btn--primary:hover{--bg:var(--rose-dark);--bd:var(--rose-dark);box-shadow:var(--shadow-lg)}
+  .btn--secondary{--bg:var(--white);--fg:var(--rose-deep);--bd:var(--powder-2)}
+  .btn--secondary:hover{--bd:var(--rose);--bg:var(--blush)}
+  .btn--sm{--btn-h:40px;padding:0 18px;font-size:.88rem}
+  .btn--block{width:100%}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+  /* ---------- Header ---------- */
+  .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  .header.is-scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(160,86,106,.4)}
+  .header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .logo{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--graphite);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo__dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--powder-2))}
+  .nav{display:flex;gap:28px}
+  .nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;position:relative;padding:6px 0;transition:color .25s}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--rose);transform:scaleX(0);transform-origin:center;transition:transform .3s var(--ease)}
+  .nav a:hover,.nav a:focus-visible{color:var(--rose-deep)}
+  .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+  .nav a:focus-visible{outline:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:88px 0 104px;background:radial-gradient(1200px 500px at 85% -10%,var(--powder) 0%,transparent 60%),linear-gradient(180deg,var(--blush),var(--white))}
+  .hero__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--rose-deep)}
+  .hero__lead{font-size:1.1rem;color:var(--muted);margin:20px 0 32px;max-width:520px}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:14px}
+  .hero__stats{display:flex;gap:36px;margin-top:44px}
+  .hero__stats b{display:block;font-family:var(--serif);font-size:2rem;color:var(--graphite);line-height:1}
+  .hero__stats span{font-size:.85rem;color:var(--muted)}
+  .hero__card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow-lg)}
+  .hero__card h3{font-size:1.6rem;margin-bottom:6px}
+  .hero__card p{color:var(--muted);font-size:.95rem}
+  .slot-list{list-style:none;padding:0;margin:22px 0 24px;display:grid;gap:10px}
+  .slot-list li{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:var(--radius-sm);background:var(--blush);font-size:.95rem}
+  .slot-list li span{color:var(--muted);font-size:.85rem}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;pointer-events:none;animation:float 12s ease-in-out infinite}
+  .blob--1{width:220px;height:220px;background:radial-gradient(circle at 30% 30%,#fff,var(--powder-2));top:-60px;right:-50px}
+  .blob--2{width:120px;height:120px;background:radial-gradient(circle at 30% 30%,#fff,var(--powder));bottom:-30px;left:-40px;animation-delay:-5s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  /* ---------- Services ---------- */
+  .tabs{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:6px;margin:0 auto 40px;width:fit-content;max-width:100%;background:var(--blush);border:1px solid var(--line);border-radius:999px}
+  .tab{position:relative;z-index:1;height:44px;padding:0 22px;border:0;background:transparent;border-radius:999px;font:600 .92rem var(--sans);color:var(--muted);cursor:pointer;transition:color .3s var(--ease)}
+  .tab:hover{color:var(--rose-deep)}
+  .tab[aria-selected="true"]{color:var(--rose-deep)}
+  .tab:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  .tabs__glow{position:absolute;z-index:0;top:6px;height:44px;border-radius:999px;background:var(--white);box-shadow:0 6px 18px -8px rgba(160,86,106,.45),0 0 0 1px var(--powder-2);transition:left .45s var(--ease),width .45s var(--ease)}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .services-grid.is-switching .service{opacity:0;transform:translateY(10px)}
+  .service{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s,opacity .35s var(--ease)}
+  .service:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--powder-2)}
+  .service__icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--powder);color:var(--rose-deep);font-size:1.3rem;margin-bottom:18px}
+  .service h3{font-size:1.5rem;margin-bottom:8px}
+  .service p{color:var(--muted);font-size:.93rem}
+  .service__meta{display:flex;justify-content:space-between;align-items:center;margin:20px 0;padding-top:18px;border-top:1px dashed var(--line);font-size:.9rem}
+  .service__meta .time{color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .service__meta .price{font-weight:700;font-size:1.05rem}
+  .service__actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* ---------- Schedule ---------- */
+  .schedule{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .hours{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+  .hours__row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:var(--radius-sm);transition:background .3s}
+  .hours__row + .hours__row{border-top:1px solid var(--blush)}
+  .hours__row.is-today{background:var(--blush);border-color:transparent}
+  .hours__row.is-today .day::after{content:"сегодня";margin-left:10px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rose-deep);background:var(--white);padding:3px 9px;border-radius:999px;border:1px solid var(--powder-2)}
+  .hours__row .day{font-weight:600}
+  .hours__row .t{color:var(--muted);font-variant-numeric:tabular-nums}
+  .info-card{background:linear-gradient(160deg,var(--powder),var(--blush));border-radius:var(--radius);padding:36px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:999px;background:var(--white);margin-bottom:20px}
+  .status__dot{width:8px;height:8px;border-radius:50%;background:#7bb08a;box-shadow:0 0 0 4px rgba(123,176,138,.2)}
+  .status.is-closed .status__dot{background:var(--rose);box-shadow:0 0 0 4px rgba(201,133,147,.2)}
+  .info-card h3{font-size:1.9rem;margin-bottom:10px}
+  .info-card p{color:var(--muted)}
+  .info-card ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:8px;font-size:.95rem}
+  .info-card .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* ---------- Booking ---------- */
+  .booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+  .booking__aside h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+  .booking__aside p{color:var(--muted)}
+  .steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;counter-reset:s}
+  .steps li{display:flex;gap:14px;align-items:center;counter-increment:s;font-size:.95rem}
+  .steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--powder);color:var(--rose-deep);font-weight:700;font-size:.85rem}
+  .form{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:var(--shadow-lg)}
+  .form__grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field--full{grid-column:1/-1}
+  .field label{font-size:.85rem;font-weight:600}
+  .field input,.field select,.field textarea{
+    height:var(--btn-h);padding:0 16px;border-radius:var(--radius-sm);border:1.5px solid var(--line);background:var(--white);
+    font:500 .95rem var(--sans);color:var(--graphite);transition:border-color .25s,box-shadow .25s,background .25s;appearance:none;-webkit-appearance:none
+  }
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a0566a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+  .field textarea{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
+  .field input:hover,.field select:hover,.field textarea:hover{border-color:var(--powder-2)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(201,133,147,.18)}
+  .field.has-error input,.field.has-error select{border-color:#c0475d;background:#fff8f9}
+  .field .error{font-size:.8rem;color:#b03a50;min-height:1em;display:none}
+  .field.has-error .error{display:block}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);grid-column:1/-1;cursor:pointer}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--rose-deep)}
+  .form__actions{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:6px}
+  .form__note{grid-column:1/-1;font-size:.8rem;color:var(--muted);text-align:center}
+
+  /* ---------- Dialog ---------- */
+  dialog{border:0;padding:0;border-radius:28px;max-width:440px;width:calc(100% - 32px);box-shadow:var(--shadow-lg);color:var(--graphite)}
+  dialog::backdrop{background:rgba(46,41,43,.35);backdrop-filter:blur(4px)}
+  dialog[open]{animation:pop .45s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .confirm{padding:36px;text-align:center}
+  .confirm__icon{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--powder);color:var(--rose-deep)}
+  .confirm__icon svg{width:30px;height:30px}
+  .confirm__icon path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .25s var(--ease) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .confirm h3{font-size:1.9rem;margin-bottom:8px}
+  .confirm p{color:var(--muted);font-size:.95rem}
+  .summary{text-align:left;background:var(--blush);border-radius:16px;padding:16px 20px;margin:22px 0 24px;display:grid;gap:8px;font-size:.92rem}
+  .summary div{display:flex;justify-content:space-between;gap:16px}
+  .summary span{color:var(--muted)}
+  .summary b{text-align:right}
+  .confirm__actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* ---------- Footer ---------- */
+  .footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  .footer__inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.is-visible{opacity:1;transform:none}
+  .reveal[data-delay="1"]{transition-delay:.1s}
+  .reveal[data-delay="2"]{transition-delay:.2s}
+  .reveal[data-delay="3"]{transition-delay:.3s}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero__grid,.schedule,.booking{grid-template-columns:1fr}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .nav{display:none}
+  }
+  @media (max-width:620px){
+    .section{padding:72px 0}
+    .services-grid,.form__grid{grid-template-columns:1fr}
+    .form{padding:24px}
+    .form__actions{grid-template-columns:1fr}
+    .hero__stats{gap:24px}
+    .header .btn{display:none}
+    .tab{padding:0 14px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+    .reveal{opacity:1;transform:none}
+    .confirm__icon path{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a class="logo" href="#top"><span class="logo__dot" aria-hidden="true"></span>Пудра</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#services">Услуги</a>
+      <a href="#schedule">График</a>
+      <a href="#booking">Запись</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#booking">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow reveal">Салон красоты · с 2016 года</span>
+        <h1 class="reveal" data-delay="1">Красота <em>в деталях</em>,<br>забота — в каждом движении</h1>
+        <p class="hero__lead reveal" data-delay="2">Уход за волосами, ногтями и кожей в светлом и тихом пространстве. Подбираем процедуры под вас и никуда не торопим.</p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a class="btn btn--primary" href="#booking">Записаться онлайн</a>
+          <a class="btn btn--secondary" href="#services">Смотреть услуги</a>
+        </div>
+        <div class="hero__stats reveal" data-delay="3">
+          <div><b>12</b><span>мастеров</span></div>
+          <div><b>4.9</b><span>средняя оценка</span></div>
+          <div><b>8 000+</b><span>гостей в год</span></div>
+        </div>
+      </div>
+      <aside class="hero__card reveal" data-delay="2" aria-label="Ближайшие окна">
+        <span class="blob blob--1" aria-hidden="true"></span>
+        <span class="blob blob--2" aria-hidden="true"></span>
+        <h3>Свободные окна</h3>
+        <p>Ближайшее время для записи сегодня</p>
+        <ul class="slot-list">
+          <li><b>Маникюр</b><span>сегодня · 15:30</span></li>
+          <li><b>Стрижка</b><span>сегодня · 17:00</span></li>
+          <li><b>Уход для лица</b><span>завтра · 11:00</span></li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#booking">Выбрать время</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Услуги</span>
+        <h2>Процедуры и цены</h2>
+        <p>Выберите категорию — длительность и стоимость указаны для ориентира, итог мастер подтвердит после консультации.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" aria-label="Категории услуг" id="tabs">
+        <span class="tabs__glow" aria-hidden="true"></span>
+      </div>
+      <div class="services-grid" id="servicesGrid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">График работы</span>
+        <h2>Мы открыты семь дней в неделю</h2>
+      </div>
+      <div class="schedule">
+        <div class="hours reveal" id="hours"></div>
+        <div class="info-card reveal" data-delay="1">
+          <span class="status" id="status"><span class="status__dot"></span><span id="statusText">Проверяем…</span></span>
+          <h3>Как нас найти</h3>
+          <p>ул. Цветочная, 12, второй этаж. Рядом бесплатная парковка.</p>
+          <ul>
+            <li>☏ +7 (900) 000-00-00</li>
+            <li>✉ hello@pudra-salon.demo</li>
+            <li>⏱ Последняя запись — за час до закрытия</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--primary" href="#booking">Записаться</a>
+            <a class="btn btn--secondary" href="tel:+79000000000">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="container booking">
+      <div class="booking__aside reveal">
+        <span class="eyebrow">Онлайн-запись</span>
+        <h2>Запишитесь за минуту</h2>
+        <p>Оставьте заявку — администратор подтвердит запись сообщением в течение 15 минут в рабочее время.</p>
+        <ol class="steps">
+          <li>Выберите услугу</li>
+          <li>Укажите удобный день и время</li>
+          <li>Оставьте имя и контакт</li>
+        </ol>
+      </div>
+
+      <form class="form reveal" data-delay="1" id="bookingForm" novalidate>
+        <div class="form__grid">
+          <div class="field field--full">
+            <label for="service">Услуга</label>
+            <select id="service" name="service" required>
+              <option value="">Выберите услугу</option>
+            </select>
+            <span class="error">Пожалуйста, выберите услугу</span>
+          </div>
+          <div class="field">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required>
+            <span class="error">Укажите дату</span>
+          </div>
+          <div class="field">
+            <label for="time">Время</label>
+            <select id="time" name="time" required>
+              <option value="">Сначала выберите дату</option>
+            </select>
+            <span class="error">Выберите время</span>
+          </div>
+          <div class="field">
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" autocomplete="given-name" placeholder="Анна" required>
+            <span class="error">Как к вам обращаться?</span>
+          </div>
+          <div class="field">
+            <label for="contact">Телефон или Telegram</label>
+            <input type="text" id="contact" name="contact" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+            <span class="error">Оставьте телефон или @ник</span>
+          </div>
+          <div class="field field--full">
+            <label for="comment">Комментарий <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label>
+            <textarea id="comment" name="comment" placeholder="Например: хочу к мастеру Ольге"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" id="agree" required> Согласна(ен) на обработку данных для связи по записи</label>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit" id="submitBtn">Отправить заявку</button>
+            <button class="btn btn--secondary" type="reset">Очистить</button>
+          </div>
+          <p class="form__note">Это демо: заявка никуда не отправляется.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="logo" href="#top" style="font-size:1.4rem"><span class="logo__dot" aria-hidden="true"></span>Пудра</a>
+    <span>© 2026 Liksier. Все права защищены. Демо-концепт, салон вымышлен.</span>
+  </div>
+</footer>
+
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <div class="confirm">
+    <div class="confirm__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h3 id="confirmTitle">Заявка принята</h3>
+    <p>Спасибо! Мы свяжемся с вами, чтобы подтвердить запись.</p>
+    <div class="summary" id="summary"></div>
+    <div class="confirm__actions">
+      <button class="btn btn--secondary" type="button" id="newBooking">Новая запись</button>
+      <button class="btn btn--primary" type="button" id="closeDialog">Готово</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const SERVICES = {
+    hair: { label: 'Волосы', icon: '✂', items: [
+      { name: 'Женская стрижка', desc: 'Консультация, мытьё, стрижка и укладка по форме.', time: '60 мин', price: 2800 },
+      { name: 'Окрашивание в один тон', desc: 'Бережные красители, уход-закрепление цвета.', time: '120 мин', price: 5500 },
+      { name: 'Уход «Шёлк»', desc: 'Восстанавливающий ритуал для сухих и тонких волос.', time: '45 мин', price: 2400 },
+    ]},
+    nails: { label: 'Ногти', icon: '✿', items: [
+      { name: 'Маникюр с покрытием', desc: 'Аппаратный маникюр, выравнивание и гель-лак.', time: '90 мин', price: 2600 },
+      { name: 'Педикюр SPA', desc: 'Ванночка, пилинг, массаж стоп и покрытие.', time: '100 мин', price: 3400 },
+      { name: 'Нюдовый дизайн', desc: 'Френч, мрамор или тонкие линии на 2–10 ногтях.', time: '30 мин', price: 800 },
+    ]},
+    face: { label: 'Лицо', icon: '❀', items: [
+      { name: 'Чистка лица', desc: 'Комбинированная чистка с успокаивающей маской.', time: '75 мин', price: 3900 },
+      { name: 'Увлажняющий уход', desc: 'Гиалуроновые сыворотки и лимфодренажный массаж.', time: '60 мин', price: 3200 },
+      { name: 'Массаж лица', desc: 'Скульптурирующая техника для тонуса и сияния.', time: '45 мин', price: 2500 },
+    ]},
+    brows: { label: 'Брови и ресницы', icon: '❋', items: [
+      { name: 'Архитектура бровей', desc: 'Подбор формы, коррекция и окрашивание.', time: '50 мин', price: 1800 },
+      { name: 'Ламинирование ресниц', desc: 'Изгиб, питание и окрашивание натуральных ресниц.', time: '70 мин', price: 2900 },
+      { name: 'Долговременная укладка', desc: 'Ламинирование бровей с уходом.', time: '60 мин', price: 2600 },
+    ]},
+  };
+
+  // 0 = Пн ... 6 = Вс
+  const SCHEDULE = [
+    { day: 'Понедельник', open: '10:00', close: '21:00' },
+    { day: 'Вторник',     open: '10:00', close: '21:00' },
+    { day: 'Среда',       open: '10:00', close: '21:00' },
+    { day: 'Четверг',     open: '10:00', close: '21:00' },
+    { day: 'Пятница',     open: '10:00', close: '21:00' },
+    { day: 'Суббота',     open: '10:00', close: '20:00' },
+    { day: 'Воскресенье', open: '11:00', close: '18:00' },
+  ];
+
+  const fmtPrice = n => n.toLocaleString('ru-RU') + ' ₽';
+  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const toHHMM = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const dayIndex = d => (d.getDay() + 6) % 7;
+  const pad = n => String(n).padStart(2, '0');
+  const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+  /* ---------- Header shadow ---------- */
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Tabs & cards ---------- */
+  const tabsEl = document.getElementById('tabs');
+  const glow = tabsEl.querySelector('.tabs__glow');
+  const grid = document.getElementById('servicesGrid');
+  const keys = Object.keys(SERVICES);
+
+  keys.forEach((key, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab';
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.id = 'tab-' + key;
+    b.dataset.key = key;
+    b.textContent = SERVICES[key].label;
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.tabIndex = i === 0 ? 0 : -1;
+    tabsEl.appendChild(b);
+  });
+  const tabs = [...tabsEl.querySelectorAll('.tab')];
+
+  function moveGlow(tab) {
+    glow.style.left = tab.offsetLeft + 'px';
+    glow.style.width = tab.offsetWidth + 'px';
+    glow.style.top = tab.offsetTop + 'px';
+  }
+
+  function renderCards(key) {
+    const cat = SERVICES[key];
+    grid.setAttribute('aria-labelledby', 'tab-' + key);
+    grid.innerHTML = cat.items.map(s => `
+      <article class="service">
+        <div class="service__icon" aria-hidden="true">${cat.icon}</div>
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+        <div class="service__meta">
+          <span class="time">◷ ${s.time}</span>
+          <span class="price">от ${fmtPrice(s.price)}</span>
+        </div>
+        <div class="service__actions">
+          <button class="btn btn--primary btn--sm" type="button" data-book="${s.name}">Записаться</button>
+          <button class="btn btn--secondary btn--sm" type="button" data-more="${s.name}">Подробнее</button>
+        </div>
+      </article>`).join('');
+  }
+
+  function selectTab(tab, focus) {
+    tabs.forEach(t => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
+    moveGlow(tab);
+    if (focus) tab.focus();
+    if (reduceMotion) { renderCards(tab.dataset.key); return; }
+    grid.classList.add('is-switching');
+    setTimeout(() => {
+      renderCards(tab.dataset.key);
+      requestAnimationFrame(() => requestAnimationFrame(() => grid.classList.remove('is-switching')));
+    }, 220);
+  }
+
+  tabsEl.addEventListener('click', e => {
+    const t = e.target.closest('.tab');
+    if (t && t.getAttribute('aria-selected') !== 'true') selectTab(t);
+  });
+  tabsEl.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+    if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') n = 0;
+    if (e.key === 'End') n = tabs.length - 1;
+    if (n !== null) { e.preventDefault(); selectTab(tabs[n], true); }
+  });
+
+  renderCards(keys[0]);
+  requestAnimationFrame(() => moveGlow(tabs[0]));
+  window.addEventListener('resize', () => moveGlow(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+  document.fonts && document.fonts.ready.then(() => moveGlow(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
+
+  /* ---------- Schedule ---------- */
+  const now = new Date();
+  const today = dayIndex(now);
+  document.getElementById('hours').innerHTML = SCHEDULE.map((d, i) => `
+    <div class="hours__row${i === today ? ' is-today' : ''}">
+      <span class="day">${d.day}</span><span class="t">${d.open} — ${d.close}</span>
+    </div>`).join('');
+
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const td = SCHEDULE[today];
+  const open = nowMin >= toMin(td.open) && nowMin < toMin(td.close);
+  const statusEl = document.getElementById('status');
+  statusEl.classList.toggle('is-closed', !open);
+  document.getElementById('statusText').textContent = open ? `Сейчас открыто · до ${td.close}` : `Сейчас закрыто · откроемся в ${SCHEDULE[nowMin < toMin(td.open) ? today : (today + 1) % 7].open}`;
+
+  /* ---------- Booking form ---------- */
+  const form = document.getElementById('bookingForm');
+  const serviceSel = form.elements.service;
+  const dateInp = form.elements.date;
+  const timeSel = form.elements.time;
+
+  keys.forEach(k => {
+    const g = document.createElement('optgroup');
+    g.label = SERVICES[k].label;
+    SERVICES[k].items.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s.name;
+      o.textContent = `${s.name} — ${s.time}, от ${fmtPrice(s.price)}`;
+      g.appendChild(o);
+    });
+    serviceSel.appendChild(g);
+  });
+
+  const maxDate = new Date(); maxDate.setDate(maxDate.getDate() + 60);
+  dateInp.min = isoDate(now);
+  dateInp.max = isoDate(maxDate);
+
+  function fillTimes() {
+    timeSel.innerHTML = '';
+    if (!dateInp.value) { timeSel.add(new Option('Сначала выберите дату', '')); return; }
+    const [y, m, d] = dateInp.value.split('-').map(Number);
+    const date = new Date(y, m - 1, d);
+    const s = SCHEDULE[dayIndex(date)];
+    const isToday = isoDate(date) === isoDate(new Date());
+    const cur = new Date().getHours() * 60 + new Date().getMinutes();
+    const slots = [];
+    for (let t = toMin(s.open); t <= toMin(s.close) - 60; t += 30) {
+      if (!isToday || t > cur + 30) slots.push(toHHMM(t));
+    }
+    if (!slots.length) { timeSel.add(new Option('На этот день окон нет', '')); return; }
+    timeSel.add(new Option('Выберите время', ''));
+    slots.forEach(t => timeSel.add(new Option(t, t)));
+  }
+  dateInp.addEventListener('change', fillTimes);
+
+  // «Записаться» в карточке — подставляем услугу и скроллим к форме
+  grid.addEventListener('click', e => {
+    const book = e.target.closest('[data-book]');
+    const more = e.target.closest('[data-more]');
+    if (book) {
+      serviceSel.value = book.dataset.book;
+      serviceSel.closest('.field').classList.remove('has-error');
+      document.getElementById('booking').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      setTimeout(() => dateInp.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+    }
+    if (more) {
+      const card = more.closest('.service');
+      card.querySelector('p').textContent += ' Мастер подберёт уход под ваш тип и пожелания.';
+      more.disabled = true;
+      more.textContent = 'Показано';
+    }
+  });
+
+  const validators = {
+    service: v => !!v,
+    date: v => !!v,
+    time: v => !!v,
+    name: v => v.trim().length >= 2,
+    contact: v => /^@[\w\d_]{3,}$/.test(v.trim()) || v.replace(/\D/g, '').length >= 10,
+  };
+
+  function validateField(name) {
+    const el = form.elements[name];
+    const ok = validators[name](el.value);
+    el.closest('.field').classList.toggle('has-error', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  Object.keys(validators).forEach(n => {
+    form.elements[n].addEventListener(form.elements[n].tagName === 'SELECT' || form.elements[n].type === 'date' ? 'change' : 'blur', () => validateField(n));
+    form.elements[n].addEventListener('input', () => { if (form.elements[n].closest('.field').classList.contains('has-error')) validateField(n); });
+  });
+
+  const dialog = document.getElementById('confirmDialog');
+  const agree = document.getElementById('agree');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const results = Object.keys(validators).map(validateField);
+    const firstBad = Object.keys(validators).find((n, i) => !results[i]);
+    if (firstBad) { form.elements[firstBad].focus(); return; }
+    if (!agree.checked) { agree.focus(); agree.closest('.check').style.color = '#b03a50'; return; }
+    agree.closest('.check').style.color = '';
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = 'Отправляем…';
+    setTimeout(() => {
+      const d = new Date(dateInp.value + 'T00:00');
+      const dateText = d.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+      const rows = [['Услуга', serviceSel.value], ['Дата', dateText], ['Время', timeSel.value], ['Имя', form.elements.name.value.trim()], ['Контакт', form.elements.contact.value.trim()]];
+      document.getElementById('summary').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b></b></div>`).join('');
+      [...document.querySelectorAll('#summary b')].forEach((b, i) => b.textContent = rows[i][1]);
+      btn.disabled = false; btn.textContent = 'Отправить заявку';
+      if (dialog.showModal) dialog.showModal(); else alert('Заявка принята!');
+    }, 700);
+  });
+
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      form.querySelectorAll('.has-error').forEach(f => f.classList.remove('has-error'));
+      fillTimes();
+    });
+  });
+
+  document.getElementById('closeDialog').addEventListener('click', () => dialog.close());
+  document.getElementById('newBooking').addEventListener('click', () => { dialog.close(); form.reset(); serviceSel.focus(); });
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

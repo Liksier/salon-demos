@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Салон красоты — два демо-концепта</title>
+<meta name="description" content="Два концепта сайта салона красоты: бело-розовый и молочно-голубой.">
+<style>
+  :root{--ink:#2d2b2c;--muted:#6b6467;--line:#ece6e3;--ease:cubic-bezier(.22,.61,.36,1)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(120deg,#fdf3f4 0%,#fbf8f2 50%,#eef5fa 100%)}
+  main{flex:1;width:min(980px,100% - 40px);margin:0 auto;padding:80px 0 48px}
+  h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);margin:0 0 12px}
+  .lead{color:var(--muted);max-width:560px;margin:0 0 44px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(60,50,60,.35);outline:none}
+  .swatch{display:flex;gap:8px;margin-bottom:22px}
+  .swatch i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+  .card h2{font-family:Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 8px}
+  .card p{color:var(--muted);margin:0 0 24px;line-height:1.55}
+  .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;color:#fff;font-weight:600}
+  .c1 .btn{background:#a0566a}.c2 .btn{background:#3e6d8c;border-radius:14px}
+  footer{padding:24px;text-align:center;color:var(--muted);font-size:.85rem}
+  @media (max-width:700px){.grid{grid-template-columns:1fr}main{padding-top:56px}}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Сайт салона красоты — два концепта</h1>
+  <p class="lead">Два варианта одностраничника: услуги по категориям, график работы и онлайн-запись. Мягкие анимации, поддержка prefers-reduced-motion, адаптивная вёрстка.</p>
+  <div class="grid">
+    <a class="card c1" href="salon-demo-1.html">
+      <div class="swatch"><i style="background:#fff"></i><i style="background:#f7e4e8"></i><i style="background:#c98593"></i><i style="background:#2e292b"></i></div>
+      <h2>«Пудра» — бело-розовый</h2>
+      <p>Лёгкий и воздушный. Вкладки с плавающей подсветкой, форма записи и окно подтверждения.</p>
+      <span class="btn">Открыть демо →</span>
+    </a>
+    <a class="card c2" href="salon-demo-2.html">
+      <div class="swatch"><i style="background:#fbf8f2"></i><i style="background:#dcebf5"></i><i style="background:#7fb0d1"></i><i style="background:#2b3237"></i></div>
+      <h2>«Облако» — молочно-голубой</h2>
+      <p>Свежий и спокойный. Сегментированные вкладки и запись в три шага с выбором дня и времени.</p>
+      <span class="btn">Открыть демо →</span>
+    </a>
+  </div>
+</main>
+<footer>© 2026 Liksier. Все права защищены. Демонстрационные концепты, салоны вымышлены.</footer>
+</body>
+</html>
